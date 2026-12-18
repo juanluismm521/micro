@@ -6,10 +6,10 @@ var data = require("./data/data.json");
 const bodyParser = require('body-parser');
 
 
-const PORT = 80;
+const PORT = Number(process.env.PORT || 80);
 const app = express();
 
-const PASS_BORRADO = "1234a"
+const PASS_BORRADO = process.env.PASS_BORRADO;
 
 app.use(
   "/css",
@@ -61,7 +61,7 @@ app.get("/borrar", function (req, res) {
 app.post("/borrar/confirm", function (req, res) {
   console.log("Peticion post borrar procesada");
   
-  if(req.body.pass === PASS_BORRADO){
+  if (PASS_BORRADO && req.body.pass === PASS_BORRADO){
   vaciarData();
   res.status(200).sendFile(__dirname + "/html/index.html");
   }else{
@@ -75,7 +75,7 @@ app.use(function (req, res) {
   res.status(400).sendFile(__dirname + "/html/not_found.html");
 });
 
-app.listen(PORT);
+app.listen(PORT, process.env.HOST || "127.0.0.1");
 console.log(`Server iniciado en el puerto ${PORT}`);
 module.exports = app;
 
@@ -101,4 +101,3 @@ function vaciarData() {
   );
   while (data.length > 0) data.pop();
 }
-
